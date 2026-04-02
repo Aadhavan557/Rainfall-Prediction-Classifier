@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Rainfall Prediction Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌧️ Rainfall Prediction Classifier</h1>
+            <p>Predict tomorrow's rainfall using weather data from Australia</p>
+        </header>
+
+        <nav>
+            <a href="/">Predict</a>
+            <a href="/about" class="active">About</a>
+        </nav>
+
+        <main>
+            <section class="about-section">
+                <h2>About This Model</h2>
+
+                <div class="info-card">
+                    <h3>📊 Model Overview</h3>
+                    <p>This rainfall prediction classifier uses an XGBoost machine learning model trained on Australian weather data from three major locations: Melbourne, Melbourne Airport, and Watsonia.</p>
+                    <ul>
+                        <li><strong>Algorithm:</strong> XGBoost (Extreme Gradient Boosting)</li>
+                        <li><strong>Test Accuracy:</strong> 87%</li>
+                        <li><strong>Best Cross-Validation Score:</strong> 86%</li>
+                        <li><strong>Dataset:</strong> Australian Weather Data (weatherAUS.csv)</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Model Performance</h3>
+                    <table class="performance-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>No Rain</th>
+                                <th>Rain</th>
+                                <th>Overall</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Precision</td>
+                                <td>0.89</td>
+                                <td>0.77</td>
+                                <td>0.87</td>
+                            </tr>
+                            <tr>
+                                <td>Recall</td>
+                                <td>0.95</td>
+                                <td>0.62</td>
+                                <td>0.87</td>
+                            </tr>
+                            <tr>
+                                <td>F1-Score</td>
+                                <td>0.92</td>
+                                <td>0.69</td>
+                                <td>0.87</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3>🔍 Features Used</h3>
+                    <p>The model uses 20 weather features to make predictions:</p>
+                    
+                    <h4>Numerical Features (14):</h4>
+                    <ul>
+                        <li>Minimum & Maximum Temperature</li>
+                        <li>Rainfall & Evaporation</li>
+                        <li>Sunshine Hours</li>
+                        <li>Wind Speed (Gust, 9am, 3pm)</li>
+                        <li>Humidity (9am, 3pm)</li>
+                        <li>Atmospheric Pressure (9am, 3pm)</li>
+                        <li>Cloud Cover (9am, 3pm)</li>
+                    </ul>
+
+                    <h4>Categorical Features (6):</h4>
+                    <ul>
+                        <li>Location (Melbourne, Melbourne Airport, Watsonia)</li>
+                        <li>Wind Direction (Gust, 9am, 3pm)</li>
+                        <li>Rain Yesterday (Yes/No)</li>
+                        <li>Season (Summer, Autumn, Winter, Spring)</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>⚙️ Hyperparameters</h3>
+                    <p>The following hyperparameters were optimized using GridSearchCV:</p>
+                    <ul>
+                        <li><strong>learning_rate:</strong> 0.2</li>
+                        <li><strong>max_depth:</strong> 6</li>
+                        <li><strong>n_estimators:</strong> 100</li>
+                        <li><strong>subsample:</strong> 0.8</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>💡 How to Use</h3>
+                    <ol>
+                        <li>Fill in the weather data form with current or forecasted weather conditions</li>
+                        <li>Select the appropriate location, season, and wind directions</li>
+                        <li>Click "Predict" to generate a rainfall prediction</li>
+                        <li>The model will display the prediction with confidence percentage</li>
+                    </ol>
+                </div>
+
+                <div class="info-card">
+                    <h3>📝 Data Preprocessing</h3>
+                    <ul>
+                        <li><strong>Numerical Features:</strong> Standardized using StandardScaler</li>
+                        <li><strong>Categorical Features:</strong> Encoded using OneHotEncoder</li>
+                        <li><strong>Missing Values:</strong> Removed during training</li>
+                        <li><strong>Train-Test Split:</strong> 80-20 with stratified split</li>
+                        <li><strong>Cross-Validation:</strong> 5-Fold StratifiedKFold</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>⚠️ Limitations</h3>
+                    <ul>
+                        <li>Model trained on Australian weather data; may have limited accuracy for other regions</li>
+                        <li>Predictions are based on historical patterns and may not account for climate anomalies</li>
+                        <li>Model performance varies by season with better accuracy during certain periods</li>
+                        <li>Should be used as a supplementary tool alongside official weather forecasts</li>
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/" class="btn-back">← Make a Prediction</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Rainfall Prediction Classifier | Model: XGBoost | Accuracy: 87%</p>
+        </footer>
+    </div>
+</body>
+</html>

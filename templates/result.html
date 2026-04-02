@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Rainfall Prediction Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌧️ Rainfall Prediction Classifier</h1>
+            <p>Predict tomorrow's rainfall using weather data from Australia</p>
+        </header>
+
+        <nav>
+            <a href="/">Predict</a>
+        </nav>
+
+        <main>
+            {% if error %}
+                <section class="result-section error">
+                    <h2>❌ Error</h2>
+                    <p>{{ error }}</p>
+                    <a href="/" class="btn-back">← Back to Prediction</a>
+                </section>
+            {% else %}
+                <section class="result-section">
+                    <div class="result-card {% if 'Rain' in prediction %}rain{% else %}no-rain{% endif %}">
+                        <h2>Prediction Result</h2>
+                        
+                        {% if 'Rain' in prediction %}
+                            <div class="prediction-icon">🌧️</div>
+                            <p class="prediction-text">{{ prediction }}</p>
+                            <p class="confidence">Confidence: {{ confidence }}%</p>
+                            <p class="description">The model predicts rainfall tomorrow with {{ confidence }}% confidence.</p>
+                        {% else %}
+                            <div class="prediction-icon">☀️</div>
+                            <p class="prediction-text">{{ prediction }}</p>
+                            <p class="confidence">Confidence: {{ confidence }}%</p>
+                            <p class="description">The model predicts no rainfall tomorrow with {{ confidence }}% confidence.</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="input-summary">
+                        <h3>Input Data Summary</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="label">Min Temperature:</span>
+                                <span class="value">{{ input_data.MinTemp }}°C</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Max Temperature:</span>
+                                <span class="value">{{ input_data.MaxTemp }}°C</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Rainfall:</span>
+                                <span class="value">{{ input_data.Rainfall }}mm</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Location:</span>
+                                <span class="value">{{ input_data.Location }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Season:</span>
+                                <span class="value">{{ input_data.Season }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Rain Yesterday:</span>
+                                <span class="value">{{ input_data.RainYesterday }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Humidity 9am:</span>
+                                <span class="value">{{ input_data.Humidity9am }}%</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Humidity 3pm:</span>
+                                <span class="value">{{ input_data.Humidity3pm }}%</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Wind Gust Speed:</span>
+                                <span class="value">{{ input_data.WindGustSpeed }}km/h</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Pressure 9am:</span>
+                                <span class="value">{{ input_data.Pressure9am }}hPa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="/" class="btn-back">← Make Another Prediction</a>
+                    </div>
+                </section>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Rainfall Prediction Classifier | Model: XGBoost | Accuracy: 87%</p>
+        </footer>
+    </div>
+</body>
+</html>
